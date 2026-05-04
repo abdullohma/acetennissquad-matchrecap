@@ -1,15 +1,16 @@
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ACE Tennis League - Season Leaderboard</title>
-    
+    <title>ACE Tennis - Match Recap</title>
+
     <!-- Google Fonts: Poppins -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -31,207 +32,145 @@
             }
         }
     </script>
-    
+
     <style>
-        /* Custom Scrollbar for the table */
-        .table-container::-webkit-scrollbar {
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
             height: 8px;
         }
-        .table-container::-webkit-scrollbar-track {
+        ::-webkit-scrollbar-track {
             background: #f1f5f9;
-            border-radius: 4px;
         }
-        .table-container::-webkit-scrollbar-thumb {
+        ::-webkit-scrollbar-thumb {
             background: #cbd5e1;
             border-radius: 4px;
         }
-        .table-container::-webkit-scrollbar-thumb:hover {
+        ::-webkit-scrollbar-thumb:hover {
             background: #94a3b8;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
         }
     </style>
 </head>
-<body class="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-800 min-h-screen p-4 md:p-8 text-slate-800 antialiased selection:bg-ace-light selection:text-white">
+<body class="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-800 min-h-screen p-4 md:p-6 lg:p-8 text-slate-800 antialiased selection:bg-ace-light selection:text-white">
 
-    <div class="max-w-7xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden ring-1 ring-white/20">
+    <div class="max-w-7xl mx-auto bg-slate-50/95 rounded-[2rem] shadow-2xl overflow-hidden ring-1 ring-white/20">
         
         <!-- Header Section -->
-        <div class="relative bg-white px-6 py-16 md:py-20 text-center border-b border-slate-100 overflow-hidden">
+        <div class="relative bg-white px-6 py-12 md:py-16 text-center border-b border-slate-200 overflow-hidden rounded-t-[2rem]">
             <!-- Decorative background elements -->
-            <!-- Dot pattern background -->
             <div class="absolute inset-0 opacity-40" style="background-image: radial-gradient(#94a3b8 1.5px, transparent 1.5px); background-size: 24px 24px; mask-image: linear-gradient(to bottom, black 40%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 100%);"></div>
 
             <div class="absolute top-0 left-0 w-full h-full overflow-hidden z-0 opacity-60 pointer-events-none">
-                <div class="absolute -top-20 -left-10 w-64 h-64 bg-purple-300 rounded-full mix-blend-multiply filter blur-3xl opacity-60 animate-pulse" style="animation-duration: 4s;"></div>
-                <div class="absolute top-10 -right-10 w-64 h-64 bg-lime-200 rounded-full mix-blend-multiply filter blur-3xl opacity-60 animate-pulse" style="animation-duration: 5s;"></div>
+                <div class="absolute -top-20 -left-10 w-72 h-72 bg-purple-300 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-pulse" style="animation-duration: 4s;"></div>
+                <div class="absolute top-10 -right-10 w-72 h-72 bg-lime-200 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-pulse" style="animation-duration: 5s;"></div>
             </div>
 
             <div class="relative z-10 flex flex-col items-center">
-                <div class="relative mb-6 group">
-                    <!-- Subtle glowing aura behind logo -->
+                <div class="relative mb-4 group">
                     <div class="absolute inset-0 bg-gradient-to-tr from-purple-200 to-lime-200 rounded-full blur-2xl opacity-40 group-hover:opacity-70 transition-opacity duration-500"></div>
-                    <img src="https://github.com/abdullohma/shareable-figure/blob/main/IMG_1528.png?raw=true" alt="ACE Tennis Squad Logo" class="relative z-10 h-48 md:h-60 w-auto object-contain hover:scale-105 transition-transform duration-500 mix-blend-multiply brightness-105">
+                    <img src="https://github.com/abdullohma/shareable-figure/blob/main/IMG_1528.png?raw=true" alt="ACE Tennis Squad Logo" class="relative z-10 h-24 md:h-32 w-auto object-contain hover:scale-105 transition-transform duration-500 drop-shadow-lg">
                 </div>
                 
-                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-3 tracking-tight">
-                    <span class="bg-gradient-to-r from-ace-dark via-ace to-lime-600 bg-clip-text text-transparent drop-shadow-sm">
-                        Season Leaderboard
-                    </span>
+                <h1 class="text-3xl md:text-5xl lg:text-6xl font-black mb-3 tracking-tight text-slate-800">
+                    Match <span class="bg-gradient-to-r from-ace-dark via-ace to-lime-600 bg-clip-text text-transparent">Recap</span>
                 </h1>
                 
-                <div class="flex items-center justify-center gap-4 mb-10 mt-2">
-                    <div class="h-px w-12 md:w-20 bg-gradient-to-r from-transparent to-purple-300"></div>
-                    <p class="text-xl md:text-2xl font-black text-purple-500 tracking-[0.25em] uppercase drop-shadow-sm">2026</p>
-                    <div class="h-px w-12 md:w-20 bg-gradient-to-l from-transparent to-purple-300"></div>
-                </div>
+                <h2 class="text-xl md:text-2xl font-bold text-slate-600 mb-6 px-4">Double Fungame Sunday Night</h2>
                 
-                <div class="inline-flex items-center gap-2.5 bg-white text-slate-700 px-6 py-2.5 rounded-full text-sm font-bold shadow-[0_4px_20px_-4px_rgba(101,163,13,0.3)] border border-lime-100 hover:shadow-[0_4px_20px_-4px_rgba(101,163,13,0.5)] transition-all hover:-translate-y-0.5">
-                    <!-- Live indicator dot -->
-                    <span class="relative flex h-3 w-3">
-                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-lime-400 opacity-75"></span>
-                      <span class="relative inline-flex rounded-full h-3 w-3 bg-lime-500"></span>
-                    </span>
-                    Current League Standings
+                <!-- Session Details Pills -->
+                <div class="flex flex-wrap items-center justify-center gap-3 md:gap-4 text-sm font-semibold">
+                    <div class="bg-white border border-slate-200 shadow-sm text-slate-700 px-4 py-2.5 rounded-xl flex items-center gap-2 hover:border-purple-300 hover:shadow-md transition-all">
+                        <span class="text-lg">📅</span> 03 Mei 2026
+                    </div>
+                    <div class="bg-white border border-slate-200 shadow-sm text-slate-700 px-4 py-2.5 rounded-xl flex items-center gap-2 hover:border-purple-300 hover:shadow-md transition-all">
+                        <span class="text-lg">⏰</span> 20:00 - 22:00 PM
+                    </div>
+                    <div class="bg-lime-50 border border-lime-200 shadow-sm text-lime-800 px-4 py-2.5 rounded-xl flex items-center gap-2 hover:shadow-md transition-all">
+                        <span class="text-lg">📍</span> Arman Weedees Court A
+                    </div>
                 </div>
             </div>
         </div>
 
-        <!-- Main Content -->
-        <div class="p-6 md:p-10">
+        <!-- Main Dashboard Content -->
+        <div class="p-4 md:p-8 lg:p-10">
             
-            <!-- Brief Introduction Section -->
-            <div class="max-w-4xl mx-auto mb-10 text-center bg-slate-50 p-6 rounded-2xl border border-slate-100">
-                <h2 class="text-xl md:text-2xl font-bold text-slate-800 mb-3">Selamat datang di Leaderboard <span class="text-ace-dark">ACE Tennis Squad 2026</span>! 🎾</h2>
+            <div class="grid grid-cols-1 xl:grid-cols-3 gap-8">
                 
-                <p class="text-slate-600 text-sm md:text-base leading-relaxed mb-4">
-                    Sistem klasemen kita dirancang sedemikian rupa: <strong>banyak main belum tentu menambah poin</strong>, dan yang sedikit main bisa berada di posisi atas asalkan persentase kemenangan dan <em>diff</em>-nya tinggi. Tapi jangan khawatir, tetap ada <strong>poin bonus tersendiri</strong> untuk setiap <em>game</em> yang dimainkan. 
-                </p>
+                <!-- MATCH HISTORY SECTION (Left Column - Spans 2) -->
+                <div class="xl:col-span-2 flex flex-col">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="bg-ace/10 text-ace p-2.5 rounded-xl"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></div>
+                        <h3 class="text-2xl font-bold text-slate-800 tracking-tight">Match History</h3>
+                    </div>
 
-                <div class="bg-purple-50/80 p-4 md:p-5 rounded-xl border border-purple-100/50 inline-block text-left text-sm md:text-base shadow-sm text-purple-700 space-y-2">
-                    <p>📌 <strong>Btw,</strong> ini bukan peringkat kompetisi resmi yang tegang ya, murni buat <strong>seru-seruan & ngukur statistik pribadi</strong> aja.</p>
-                    <p>📌 Statistik yang ada sekarang juga hasil <em>carry over</em> dari <em>match history</em> waktu teman-teman main bareng host di sesi dengan <em>host</em> lain sepanjang tahun 2026 <strong>(terbatas pada match yang sempat dicatat host)</strong>.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="matchHistoryContainer">
+                        <!-- Match Cards akan di-render oleh JS -->
+                    </div>
                 </div>
 
-                <p class="mt-6 font-semibold text-ace text-lg md:text-xl">
-                    Keep playing with ACE Tennis Squad, push your rank, and have fun on the court! 🔥
-                </p>
-            </div>
-
-            <!-- Filter & Stats Row -->
-            <div class="flex flex-col lg:flex-row gap-8 mb-10">
-                
-                <!-- Filter Section -->
-                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 flex-1 lg:max-w-sm">
-                    <div class="flex items-center gap-2 mb-4">
-                        <span class="text-xl">📊</span>
-                        <h3 class="text-lg font-bold text-slate-800">Filter Tampilan</h3>
+                <!-- STANDING SECTION (Right Column - Spans 1) -->
+                <div class="xl:col-span-1 flex flex-col">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="bg-lime-100 text-lime-600 p-2.5 rounded-xl"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg></div>
+                        <h3 class="text-2xl font-bold text-slate-800 tracking-tight">Standing</h3>
                     </div>
-                    <div class="space-y-4">
-                        <div>
-                            <label for="minGames" class="block text-sm font-semibold text-slate-600 mb-2">Minimum Games Played:</label>
-                            <div class="relative">
-                                <select id="minGames" onchange="filterPlayers()" class="w-full appearance-none bg-white border-2 border-slate-200 text-slate-700 py-3 px-4 pr-8 rounded-xl leading-tight focus:outline-none focus:border-ace focus:ring-4 focus:ring-ace/10 transition-all cursor-pointer font-medium">
-                                    <option value="0" selected>Semua Pemain</option>
-                                    <option value="5">5+ Games</option>
-                                    <option value="10">10+ Games</option>
-                                    <option value="15">15+ Games</option>
-                                    <option value="20">20+ Games</option>
-                                </select>
-                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
-                                    <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
-                                </div>
-                            </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden h-full flex flex-col">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm text-left">
+                                <thead class="bg-slate-50 text-slate-500 uppercase font-bold text-xs tracking-wider border-b border-slate-200">
+                                    <tr>
+                                        <th scope="col" class="px-4 py-4 text-center">Rank</th>
+                                        <th scope="col" class="px-4 py-4">Player</th>
+                                        <th scope="col" class="px-4 py-4 text-center">Record</th>
+                                        <th scope="col" class="px-4 py-4 text-center">Diff</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="standingContainer" class="divide-y divide-slate-100">
+                                    <!-- Standing Rows akan di-render oleh JS -->
+                                </tbody>
+                            </table>
                         </div>
-                        <div class="text-sm font-medium text-ace flex items-center gap-2 bg-ace/5 p-3 rounded-lg border border-ace/10">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
-                            <span id="playerCount">Memuat...</span>
+                        <div class="mt-auto p-4 bg-slate-50 border-t border-slate-100 text-xs text-slate-500 flex items-center gap-2">
+                            <svg class="w-4 h-4 text-ace" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            Record format: Wins (Games Played)
                         </div>
                     </div>
                 </div>
 
-                <!-- Stats Summary Section -->
-                <div class="flex-1 grid grid-cols-2 md:grid-cols-4 gap-4" id="statsSummary">
-                    <!-- Cards injected by JS -->
+            </div>
+
+            <!-- DIVIDER -->
+            <div class="my-12 border-t border-slate-200/60 relative">
+                <div class="absolute left-1/2 -translate-x-1/2 -top-3.5 bg-slate-50 px-4 text-slate-300">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 12h14"></path></svg>
                 </div>
             </div>
 
-            <!-- Formula Info Box -->
-            <div class="mb-6 bg-purple-50 border border-purple-100 rounded-xl p-4 md:p-5 flex items-start sm:items-center gap-4 shadow-sm transition-all hover:shadow-md">
-                <div class="bg-purple-200/50 p-3 rounded-xl shrink-0">
-                    <span class="text-xl sm:text-2xl leading-none">🧮</span>
-                </div>
-                <div>
-                    <h4 class="text-sm font-extrabold text-purple-900 mb-1.5 uppercase tracking-wider">Rumus Perhitungan Poin</h4>
-                    <div class="text-xs sm:text-sm text-purple-800 flex flex-wrap items-center gap-x-2 gap-y-2 font-medium">
-                        <span class="bg-purple-200/60 px-2.5 py-1 rounded-md text-purple-900 font-bold">Total Poin</span> 
-                        <span class="font-bold text-purple-400">=</span>
-                        <span class="bg-white px-2.5 py-1 rounded-md shadow-sm border border-purple-100/50">Win %</span> 
-                        <span class="font-bold text-purple-400">+</span>
-                        <span class="bg-white px-2.5 py-1 rounded-md shadow-sm border border-purple-100/50">Total Diff × 0.2</span>
-                        <span class="font-bold text-purple-400">+</span>
-                        <span class="bg-white px-2.5 py-1 rounded-md shadow-sm border border-purple-100/50">Avg Diff × 2.0</span>
-                        <span class="font-bold text-purple-400">+</span>
-                        <span class="bg-white px-2.5 py-1 rounded-md shadow-sm border border-purple-100/50">Games × 0.18</span>
+            <!-- PHOTO GALLERY SECTION -->
+            <div>
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-purple-100 text-purple-600 p-2.5 rounded-xl"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg></div>
+                        <h3 class="text-2xl font-bold text-slate-800 tracking-tight">Galeri Session</h3>
                     </div>
+                    <span class="text-sm font-semibold text-slate-400">1 Photo</span>
                 </div>
-            </div>
 
-            <!-- Table Section -->
-            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
-                <div class="table-container overflow-x-auto">
-                    <table class="w-full whitespace-nowrap text-sm text-left">
-                        <thead class="bg-ace-dark text-white uppercase font-semibold text-xs tracking-wider">
-                            <tr>
-                                <th scope="col" class="px-6 py-4 text-center rounded-tl-xl">Rank</th>
-                                <th scope="col" class="px-6 py-4">Player</th>
-                                <th scope="col" class="px-6 py-4 text-center bg-ace">Total Poin</th>
-                                <th scope="col" class="px-6 py-4 text-center">Record (W-L)</th>
-                                <th scope="col" class="px-6 py-4 text-center">Win %</th>
-                                <th scope="col" class="px-6 py-4 text-center">Total Diff</th>
-                                <th scope="col" class="px-6 py-4 text-center">Avg Diff</th>
-                                <th scope="col" class="px-6 py-4 text-center">Diff Bonus</th>
-                                <th scope="col" class="px-6 py-4 text-center">Games Bonus</th>
-                                <th scope="col" class="px-6 py-4 text-center rounded-tr-xl">Games</th>
-                            </tr>
-                        </thead>
-                        <tbody id="leaderboardBody" class="divide-y divide-slate-100">
-                            <!-- Rows injected by JS -->
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-            
-            <!-- Host Stats Reveal -->
-            <div class="mt-8">
-                <button onclick="toggleAdminStats()" class="w-full bg-slate-50 hover:bg-purple-50 border border-slate-200 rounded-xl p-4 text-center cursor-pointer transition-all duration-300 group hover:shadow-inner">
-                    <span class="text-slate-500 group-hover:text-ace font-semibold flex items-center justify-center gap-2">
-                        <svg class="w-5 h-5 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
-                        Lihat Statistik Host 👀
-                    </span>
-                </button>
-                
-                <div id="adminStatsContent" class="hidden mt-4 transition-all duration-500 opacity-0 transform translate-y-4">
-                    <div class="bg-gradient-to-br from-slate-800 to-purple-900 rounded-2xl p-1 shadow-lg">
-                        <div class="bg-white rounded-xl overflow-hidden">
-                            <div class="bg-slate-800 px-6 py-3 text-white text-center font-bold tracking-wider text-sm flex items-center justify-center gap-2">
-                                Statistik Host (Bisa nyusul poin sampai akhir tahun? Ada suvenir menarik! 🎁)
-                            </div>
-                            <div class="table-container overflow-x-auto">
-                                <table class="w-full whitespace-nowrap text-sm text-left">
-                                    <thead class="bg-slate-50 text-slate-500 uppercase font-semibold text-xs tracking-wider">
-                                        <tr>
-                                            <th scope="col" class="px-6 py-4 text-center">Player</th>
-                                            <th scope="col" class="px-6 py-4 text-center text-ace">Total Poin</th>
-                                            <th scope="col" class="px-6 py-4 text-center">Record (W-L)</th>
-                                            <th scope="col" class="px-6 py-4 text-center">Win %</th>
-                                            <th scope="col" class="px-6 py-4 text-center">Total Diff</th>
-                                            <th scope="col" class="px-6 py-4 text-center">Avg Diff</th>
-                                            <th scope="col" class="px-6 py-4 text-center">Games</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="hostLeaderboardBody">
-                                        <!-- Host rows injected by JS -->
-                                    </tbody>
-                                </table>
+                <!-- Single Featured Photo -->
+                <div class="max-w-md mx-auto">
+                    <div class="group relative rounded-2xl overflow-hidden aspect-[9/16] bg-slate-200 cursor-pointer shadow-sm hover:shadow-xl transition-all duration-300">
+                        <img src="https://github.com/abdullohma/shareable-figure/blob/main/photo-output2.HEIC?raw=true" alt="Session Photo" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <div>
+                                <h4 class="text-white font-bold text-lg md:text-xl">Double Fungame Sunday Night</h4>
+                                <p class="text-slate-300 text-sm font-medium mt-1">seruu, good games</p>
                             </div>
                         </div>
                     </div>
@@ -241,212 +180,99 @@
         </div>
     </div>
 
+    <!-- PENGELOLAAN DATA JS -->
     <script>
-        // Data mentah pemain (termasuk Wils)
-        const rawPlayersData = [
-            { name: "Gian", games: 10, wins: 8, totalDiff: 22 },
-            { name: "Tommy", games: 19, wins: 13, totalDiff: 19 },
-            { name: "Faiz", games: 12, wins: 8, totalDiff: 15 },
-            { name: "Whika", games: 12, wins: 8, totalDiff: 7 },
-            { name: "Leo", games: 19, wins: 10, totalDiff: 7 },
-            { name: "Frans", games: 21, wins: 12, totalDiff: 1 },
-            { name: "Reiza", games: 18, wins: 9, totalDiff: 4 },
-            { name: "Kurniawan", games: 8, wins: 2, totalDiff: -7 },
-            { name: "Bayu", games: 15, wins: 7, totalDiff: -8 },
-            { name: "Zidan", games: 14, wins: 5, totalDiff: -14 },
-            { name: "Huda", games: 14, wins: 4, totalDiff: -10 },
-            { name: "Betty", games: 19, wins: 7, totalDiff: -18 },
-            { name: "Gusti", games: 23, wins: 15, totalDiff: 17 },
-            { name: "Raka", games: 6, wins: 2, totalDiff: -9 },
-            { name: "Kiswoyo", games: 13, wins: 5, totalDiff: -14 },
-            { name: "Adnan", games: 24, wins: 10, totalDiff: -1 },
-            { name: "Yoses", games: 6, wins: 3, totalDiff: 4 },
-            { name: "Bimo", games: 10, wins: 6, totalDiff: 10 },
-            { name: "Reno", games: 10, wins: 6, totalDiff: 10 },
-            { name: "Syafrul", games: 6, wins: 2, totalDiff: -6 },
-            { name: "Domas", games: 4, wins: 1, totalDiff: -2 },
-            { name: "Ade", games: 4, wins: 1, totalDiff: -4 },
-            { name: "Wils", games: 24, wins: 17, totalDiff: 25 },
-            { name: "Danar", games: 15, wins: 10, totalDiff: 14 }
+        // Data Match History
+        const matchData = [
+            { id: 1, teamA: "Ade / Adi", scoreA: 1, teamB: "Whika / Adnan", scoreB: 3 },
+            { id: 2, teamA: "Barkah / Uti", scoreA: 3, teamB: "Devia / Danar", scoreB: 1 },
+            { id: 3, teamA: "Whika / Adi", scoreA: 3, teamB: "Adnan / Uti", scoreB: 2 },
+            { id: 4, teamA: "Ade / Danar", scoreA: 3, teamB: "Barkah / Devia", scoreB: 1 },
+            { id: 5, teamA: "Whika / Uti", scoreA: 3, teamB: "Adi / Danar", scoreB: 2 },
+            { id: 6, teamA: "Adnan / Devia", scoreA: 1, teamB: "Ade / Barkah", scoreB: 3 },
+            { id: 7, teamA: "Whika / Danar", scoreA: 3, teamB: "Uti / Devia", scoreB: 1 },
+            { id: 8, teamA: "Adi / Barkah", scoreA: 0, teamB: "Ade / Adnan", scoreB: 2 },
         ];
 
-        // Data Host
-        const rawHostData = [
-            { name: "Aliy", games: 65, wins: 48, totalDiff: 54 }
+        // Data Standing Akhir (Hanya Top 3)
+        const standingData = [
+            { rank: "1", name: "Whika", wins: 4, games: 4, diff: 6 },
+            { rank: "2", name: "Ade", wins: 3, games: 4, diff: 4 },
+            { rank: "3", name: "Adnan", wins: 2, games: 4, diff: 1 },
+            { rank: "3", name: "Danar", wins: 2, games: 4, diff: 1 },
         ];
 
-        // Fungsi perhitungan poin
-        function calculateStats(players) {
-            return players.map(p => {
-                const winRate = p.games > 0 ? (p.wins / p.games) * 100 : 0;
-                const avgDiff = p.games > 0 ? p.totalDiff / p.games : 0;
-                const diffBonus = (p.totalDiff * 0.2) + (avgDiff * 2.0);
-                const gamesBonus = p.games * 0.18;
-                const totalPoints = winRate + diffBonus + gamesBonus;
+        // Render Match History
+        const matchContainer = document.getElementById('matchHistoryContainer');
+        matchData.forEach(match => {
+            const isAWinner = match.scoreA > match.scoreB;
+            const isBWinner = match.scoreB > match.scoreA;
 
-                return {
-                    ...p,
-                    winRate,
-                    avgDiff,
-                    diffBonus,
-                    gamesBonus,
-                    totalPoints: Math.max(0, totalPoints) // Mencegah poin minus
-                };
-            }).sort((a, b) => b.totalPoints - a.totalPoints);
-        }
-
-        const playersData = calculateStats(rawPlayersData);
-        const hostData = calculateStats(rawHostData);
-
-        let filteredPlayers = [...playersData];
-
-        function filterPlayers() {
-            const minGames = parseInt(document.getElementById('minGames').value, 10);
-            filteredPlayers = playersData.filter(p => p.games >= minGames);
+            const card = document.createElement('div');
+            card.className = "bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-col justify-center relative overflow-hidden group hover:border-ace hover:shadow-md transition-all duration-300";
             
-            document.getElementById('playerCount').innerHTML = `<b>${filteredPlayers.length}</b> Pemain Ditampilkan`;
-            
-            renderStats();
-            renderLeaderboard();
-        }
-
-        function renderStats() {
-            const summaryDiv = document.getElementById('statsSummary');
-            
-            if(filteredPlayers.length === 0) {
-                 summaryDiv.innerHTML = '';
-                 return;
-            }
-
-            const totalGamesPlayed = filteredPlayers.reduce((sum, p) => sum + p.games, 0);
-            const avgGamesPlayed = (totalGamesPlayed / filteredPlayers.length).toFixed(1);
-            const totalWins = filteredPlayers.reduce((sum, p) => sum + p.wins, 0);
-
-            const stats = [
-                { label: 'Pemain Aktif', value: filteredPlayers.length, icon: '👥', color: 'text-blue-600', bg: 'bg-blue-100' },
-                { label: 'Total Games', value: totalGamesPlayed, icon: '🎾', color: 'text-emerald-600', bg: 'bg-emerald-100' },
-                { label: 'Rata-rata Games', value: avgGamesPlayed, icon: '📊', color: 'text-purple-600', bg: 'bg-purple-100' },
-                { label: 'Total Wins', value: totalWins, icon: '🔥', color: 'text-amber-600', bg: 'bg-amber-100' }
-            ];
-
-            summaryDiv.innerHTML = stats.map(stat => `
-                <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm flex flex-col items-center justify-center text-center">
-                    <div class="w-10 h-10 ${stat.bg} rounded-full flex items-center justify-center text-lg mb-2 shadow-inner">
-                        ${stat.icon}
-                    </div>
-                    <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">${stat.label}</div>
-                    <div class="text-xl font-black ${stat.color}">${stat.value}</div>
+            card.innerHTML = `
+                <div class="absolute top-0 left-0 w-1.5 h-full bg-slate-200 group-hover:bg-ace transition-colors"></div>
+                <div class="flex items-center justify-between mb-3 pl-3">
+                    <span class="text-xs font-black text-slate-400 tracking-widest uppercase bg-slate-100 px-2 py-1 rounded-md">Match ${match.id}</span>
                 </div>
-            `).join('');
-        }
+                <div class="flex flex-col gap-2 pl-3">
+                    <div class="flex justify-between items-center ${isAWinner ? 'opacity-100' : 'opacity-60'}">
+                        <span class="${isAWinner ? 'font-bold text-slate-800' : 'font-medium text-slate-500'}">${match.teamA}</span>
+                        <span class="${isAWinner ? 'font-bold text-lg text-ace' : 'font-semibold text-slate-500'}">${match.scoreA}</span>
+                    </div>
+                    <div class="flex justify-between items-center ${isBWinner ? 'opacity-100' : 'opacity-60'}">
+                        <span class="${isBWinner ? 'font-bold text-slate-800' : 'font-medium text-slate-500'}">${match.teamB}</span>
+                        <span class="${isBWinner ? 'font-bold text-lg text-ace' : 'font-semibold text-slate-500'}">${match.scoreB}</span>
+                    </div>
+                </div>
+            `;
+            matchContainer.appendChild(card);
+        });
 
-        function renderLeaderboard() {
-            const tbody = document.getElementById('leaderboardBody');
+        // Render Standing
+        const standingContainer = document.getElementById('standingContainer');
+        standingData.forEach((player) => {
             
-            if(filteredPlayers.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="10" class="px-6 py-8 text-center text-slate-500">Tidak ada pemain yang sesuai dengan filter.</td></tr>`;
-                return;
-            }
+            // Pewarnaan berdasarkan Rank
+            let rankDisplay = `<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-slate-100 text-slate-600 font-bold text-sm">${player.rank}</span>`;
+            if (player.rank === "1") rankDisplay = `<span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-yellow-100 text-yellow-600 text-base font-bold shadow-sm ring-2 ring-yellow-400/50">🥇</span>`;
+            if (player.rank === "2") rankDisplay = `<span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-200 text-slate-500 text-base font-bold shadow-sm ring-2 ring-slate-300">🥈</span>`;
+            if (player.rank === "3") rankDisplay = `<span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-100 text-orange-700 text-base font-bold shadow-sm ring-2 ring-orange-400/50">🥉</span>`;
 
-            tbody.innerHTML = filteredPlayers.map((p, index) => {
-                const isTop3 = index < 3;
-                const rowClass = isTop3 ? 'bg-purple-50/20 hover:bg-purple-50' : 'hover:bg-slate-50';
-                const nameClass = isTop3 ? 'font-bold text-slate-900 text-base' : 'font-semibold text-slate-700';
+            // Pewarnaan Diff
+            let diffClass = "text-slate-500 bg-slate-50";
+            let diffSign = "";
+            if (player.diff > 0) { diffClass = "text-emerald-600 bg-emerald-50"; diffSign = "+"; }
+            else if (player.diff < 0) { diffClass = "text-rose-600 bg-rose-50"; }
 
-                let rankBadge = `<span class="text-slate-500 font-bold">${index + 1}</span>`;
-                if (index === 0) rankBadge = '<span class="text-2xl" title="1st Place">🥇</span>';
-                if (index === 1) rankBadge = '<span class="text-2xl" title="2nd Place">🥈</span>';
-                if (index === 2) rankBadge = '<span class="text-2xl" title="3rd Place">🥉</span>';
-
-                const losses = p.games - p.wins;
-                const winRateClass = p.winRate >= 60 ? 'text-emerald-600' : (p.winRate < 40 ? 'text-rose-600' : 'text-slate-600');
-                
-                const diffColor = p.totalDiff > 0 ? 'text-emerald-600' : (p.totalDiff < 0 ? 'text-rose-600' : 'text-slate-600');
-                const diffPrefix = p.totalDiff > 0 ? '+' : '';
-
-                const bonusColor = p.diffBonus > 0 ? 'text-purple-600' : (p.diffBonus < 0 ? 'text-rose-600' : 'text-slate-500');
-                const bonusPrefix = p.diffBonus > 0 ? '+' : '';
-
-                return `
-                    <tr class="transition-colors border-b border-slate-100 last:border-0 ${rowClass}">
-                        <td class="px-6 py-4 whitespace-nowrap text-center">${rankBadge}</td>
-                        <td class="px-6 py-4 whitespace-nowrap ${nameClass}">${p.name}</td>
-                        <td class="px-6 py-4 whitespace-nowrap text-center bg-purple-50/40">
-                            <span class="text-lg font-black text-ace-dark">${p.totalPoints.toFixed(1)}</span>
-                        </td>
-                        <td class="px-6 py-4 whitespace-nowrap text-center">
-                            <span class="font-bold text-emerald-600">${p.wins}W</span> <span class="text-slate-300 mx-1">-</span> <span class="font-bold text-rose-500">${losses}L</span>
-                        </td>
-                        <td class="px-6 py-4 whitespace-nowrap text-center font-bold ${winRateClass}">
-                            ${p.winRate.toFixed(1)}%
-                        </td>
-                        <td class="px-6 py-4 whitespace-nowrap text-center font-bold ${diffColor}">
-                            ${diffPrefix}${p.totalDiff}
-                        </td>
-                        <td class="px-6 py-4 whitespace-nowrap text-center font-bold ${diffColor}">
-                            ${diffPrefix}${p.avgDiff.toFixed(2)}
-                        </td>
-                        <td class="px-6 py-4 whitespace-nowrap text-center font-semibold ${bonusColor}">
-                            ${bonusPrefix}${p.diffBonus.toFixed(1)}
-                        </td>
-                        <td class="px-6 py-4 whitespace-nowrap text-center font-semibold text-lime-600">
-                            +${p.gamesBonus.toFixed(1)}
-                        </td>
-                        <td class="px-6 py-4 whitespace-nowrap text-center font-bold text-slate-700">
-                            ${p.games}
-                        </td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
-        function renderHostLeaderboard() {
-            const tbody = document.getElementById('hostLeaderboardBody');
+            const row = document.createElement('tr');
+            row.className = "hover:bg-purple-50/50 transition-colors group";
             
-            tbody.innerHTML = hostData.map((p, index) => {
-                const losses = p.games - p.wins;
-                const winRateClass = p.winRate >= 60 ? 'text-emerald-600' : (p.winRate < 40 ? 'text-rose-600' : 'text-slate-600');
-                
-                const diffColor = p.totalDiff > 0 ? 'text-emerald-600' : (p.totalDiff < 0 ? 'text-rose-600' : 'text-slate-600');
-                const diffBgColor = p.totalDiff > 0 ? 'bg-emerald-50' : (p.totalDiff < 0 ? 'bg-rose-50' : 'bg-slate-50');
-                const diffPrefix = p.totalDiff > 0 ? '+' : '';
-
-                return `
-                    <tr class="hover:bg-slate-50 transition-colors border-b border-slate-100 last:border-0">
-                        <td class="px-6 py-4 text-center font-bold text-slate-800">${p.name} (Host)</td>
-                        <td class="px-6 py-4 text-center"><span class="text-lg font-extrabold text-ace-dark">${p.totalPoints.toFixed(1)}</span></td>
-                        <td class="px-6 py-4 text-center"><span class="text-emerald-600 font-semibold">${p.wins}W</span> <span class="text-slate-300 mx-1">-</span> <span class="text-rose-500 font-semibold">${losses}L</span></td>
-                        <td class="px-6 py-4 text-center"><span class="${winRateClass} font-semibold ${diffBgColor} px-2 py-1 rounded-md">${p.winRate.toFixed(1)}%</span></td>
-                        <td class="px-6 py-4 text-center"><span class="${diffColor} font-semibold ${diffBgColor} px-2 py-1 rounded-md">${diffPrefix}${p.totalDiff}</span></td>
-                        <td class="px-6 py-4 text-center"><span class="${diffColor} font-semibold ${diffBgColor} px-2 py-1 rounded-md">${diffPrefix}${p.avgDiff.toFixed(2)}</span></td>
-                        <td class="px-6 py-4 text-center font-bold text-slate-700">${p.games}</td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
-        function toggleAdminStats() {
-            const content = document.getElementById('adminStatsContent');
-            if (content.classList.contains('hidden')) {
-                content.classList.remove('hidden');
-                setTimeout(() => {
-                    content.classList.remove('opacity-0', 'translate-y-4');
-                    content.classList.add('opacity-100', 'translate-y-0');
-                }, 20);
-            } else {
-                content.classList.remove('opacity-100', 'translate-y-0');
-                content.classList.add('opacity-0', 'translate-y-4');
-                setTimeout(() => {
-                    content.classList.add('hidden');
-                }, 500); 
-            }
-        }
-
-        // Initialize on load
-        document.addEventListener('DOMContentLoaded', () => {
-            filterPlayers();
-            renderHostLeaderboard();
+            row.innerHTML = `
+                <td class="px-4 py-3.5 text-center">${rankDisplay}</td>
+                <td class="px-4 py-3.5">
+                    <div class="font-bold text-slate-800 group-hover:text-ace transition-colors">${player.name}</div>
+                </td>
+                <td class="px-4 py-3.5 text-center">
+                    <span class="font-semibold text-slate-700">${player.wins}W</span> 
+                    <span class="text-slate-400 text-xs ml-1">(${player.games})</span>
+                </td>
+                <td class="px-4 py-3.5 text-center">
+                    <span class="px-2.5 py-1 rounded-md font-bold text-sm ${diffClass}">${diffSign}${player.diff}</span>
+                </td>
+            `;
+            standingContainer.appendChild(row);
         });
     </script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+```
